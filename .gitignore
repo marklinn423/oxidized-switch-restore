@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Pulled configs and session logs contain real device data
+*.cfg
+*.log
