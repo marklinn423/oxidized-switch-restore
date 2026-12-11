@@ -49,7 +49,9 @@ Files are written to `/tmp/oxidized-restore/`: `raw.cfg` (as downloaded), `stage
 
 ## What I learned
 
-<!-- Write 2-3 honest sentences here: a problem you hit while building this and how you solved it. Delete this comment when done. -->
+I learned that a backup is only half of disaster recovery: what counts is how fast you can put it back. Oxidized was already saving every switch config, but restoring one meant copying it by hand. Turning that into a tool showed me that a raw backup isn't ready to push. Oxidized adds its own header, and the backup contains the old switch's management interface, which would overwrite the temporary IP I was connected through and cut off my own SSH session mid-push. Stripping the header and leaving interface Vlan52 untouched solved both.
+
+I also learned to build in a safety check. --pull-only lets me review exactly what will be pushed before anything touches a device, and Netmiko's session log records what happened afterwards.
 
 ---
 Example values (oxidized.example.local, 192.0.2.0/24, ASW-02) are placeholders; the lab used its own addressing.
